@@ -1,0 +1,13 @@
+[Unit]
+Description=Verified Kaoyan database and attachment backup
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+UMask=0077
+ExecStart=/usr/bin/python3 /home/ubuntu/kaoyan-site/kaoyan_workbench/maintenance.py backup --retain 14
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/ubuntu/kaoyan-site/kaoyan_workbench/backups /home/ubuntu/kaoyan-site/kaoyan_workbench/data

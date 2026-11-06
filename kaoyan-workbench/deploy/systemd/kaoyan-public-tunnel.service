@@ -1,0 +1,18 @@
+[Unit]
+Description=Temporary public HTTPS access for Kaoyan workbench
+After=network-online.target kaoyan-workbench.service
+Wants=network-online.target kaoyan-workbench.service
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+ExecStart=/usr/local/bin/cloudflared tunnel --no-autoupdate --protocol http2 --url http://127.0.0.1:18070 --metrics 127.0.0.1:18073
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+UMask=0077
+[Install]
+WantedBy=multi-user.target

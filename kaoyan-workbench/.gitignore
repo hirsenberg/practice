@@ -1,0 +1,16 @@
+# Never commit runtime credentials or personal learning data.
+.env
+.env.*
+!.env.example
+data/
+uploads/
+backups/
+deployment-history/
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+.password_hash
+.session_*
+kaoyan-backup-*.zip

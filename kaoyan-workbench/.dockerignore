@@ -1,0 +1,7 @@
+.env
+data/
+test-live-data/
+__pycache__/
+*.zip
+*.png
+.git/

@@ -1,0 +1,8 @@
+[Unit]
+Description=Daily verified Kaoyan backups (03:30 Asia/Shanghai)
+[Timer]
+OnCalendar=*-*-* 03:30:00 Asia/Shanghai
+Persistent=true
+RandomizedDelaySec=300
+[Install]
+WantedBy=timers.target
